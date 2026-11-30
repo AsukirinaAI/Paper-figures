@@ -1,0 +1,227 @@
+{
+  "slug": "pearl-2026",
+  "title": "PEARL: Training Socratic Tutors with Pedagogically Aligned Reinforcement Learning",
+  "citation": "Chang et al. (2026), arXiv:2605.29582v2",
+  "source_version": "arXiv:2605.29582v2 (1 September 2026; 16 pages)",
+  "source_urls": [
+    "https://arxiv.org/pdf/2605.29582v2"
+  ],
+  "expected_pages": 16,
+  "repository": "AsukirinaAI/Paper-figures",
+  "output_dir": "Papers/PEARL",
+  "render_scale": 8.48528137423857,
+  "figures": [
+    {
+      "id": 1,
+      "page": 1,
+      "rect": [
+        325,
+        215,
+        552,
+        445
+      ]
+    },
+    {
+      "id": 2,
+      "page": 3,
+      "rect": [
+        92,
+        53,
+        521,
+        253
+      ]
+    },
+    {
+      "id": 3,
+      "page": 4,
+      "rect": [
+        54,
+        52,
+        560,
+        300
+      ]
+    },
+    {
+      "id": 4,
+      "page": 7,
+      "rect": [
+        88,
+        315,
+        249,
+        430
+      ]
+    },
+    {
+      "id": 5,
+      "page": 11,
+      "rect": [
+        53,
+        233,
+        294,
+        352
+      ]
+    },
+    {
+      "id": 6,
+      "page": 15,
+      "rect": [
+        116,
+        62,
+        496,
+        650
+      ]
+    },
+    {
+      "id": 7,
+      "page": 16,
+      "rect": [
+        91,
+        194,
+        520,
+        530
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": 1,
+      "page": 5,
+      "rect": [
+        53,
+        52,
+        559,
+        209
+      ]
+    },
+    {
+      "id": 2,
+      "page": 6,
+      "rect": [
+        54,
+        52,
+        558,
+        154
+      ]
+    },
+    {
+      "id": 3,
+      "page": 6,
+      "rect": [
+        60,
+        219,
+        289,
+        294
+      ]
+    },
+    {
+      "id": 4,
+      "page": 7,
+      "rect": [
+        54,
+        52,
+        558,
+        108
+      ]
+    },
+    {
+      "id": 5,
+      "page": 7,
+      "rect": [
+        54,
+        155,
+        291,
+        261
+      ]
+    },
+    {
+      "id": 6,
+      "page": 7,
+      "rect": [
+        335,
+        154,
+        538,
+        213
+      ]
+    },
+    {
+      "id": 7,
+      "page": 11,
+      "rect": [
+        90,
+        52,
+        522,
+        198
+      ]
+    },
+    {
+      "id": 8,
+      "page": 11,
+      "rect": [
+        91,
+        404,
+        257,
+        522
+      ]
+    },
+    {
+      "id": 9,
+      "page": 12,
+      "rect": [
+        130,
+        52,
+        483,
+        108
+      ]
+    },
+    {
+      "id": 10,
+      "page": 12,
+      "rect": [
+        167,
+        138,
+        446,
+        264
+      ]
+    },
+    {
+      "id": 11,
+      "page": 13,
+      "rect": [
+        56,
+        52,
+        556,
+        108
+      ]
+    },
+    {
+      "id": 12,
+      "page": 13,
+      "rect": [
+        53,
+        145,
+        293,
+        201
+      ]
+    },
+    {
+      "id": 13,
+      "page": 14,
+      "rect": [
+        74,
+        52,
+        538,
+        108
+      ]
+    },
+    {
+      "id": 14,
+      "page": 14,
+      "rect": [
+        71,
+        149,
+        542,
+        216
+      ]
+    }
+  ]
+}
