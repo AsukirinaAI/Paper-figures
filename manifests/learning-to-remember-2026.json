@@ -4,6 +4,7 @@
   "citation": "Han et al. (2026), Vicinagearth 3, 15. DOI: 10.1007/s44336-026-00044-1. CC BY 4.0",
   "source_version": "Springer version of record, published 2026-11-09 (25 pages)",
   "source_urls": [
+    "https://link.springer.com/content/pdf/10.1007/s44336-026-00044-1.pdf?download=1",
     "https://link.springer.com/content/pdf/10.1007/s44336-026-00044-1.pdf"
   ],
   "expected_pages": 25,
@@ -165,5 +166,6 @@
         726
       ]
     }
-  ]
+  ],
+  "source_sha256": "cd466a16fb42b1ce2886467d03a01aa2c30c8424768ceb2a0a1cdb5fe82a7d34"
 }
