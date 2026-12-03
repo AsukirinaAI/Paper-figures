@@ -1,0 +1,97 @@
+{
+  "slug": "personamem-v2-2025",
+  "title": "PersonaMem-v2: Towards Personalized Intelligence via Learning Implicit User Personas and Agentic Memory",
+  "citation": "Jiang et al. (2025), arXiv:2512.06688v1",
+  "source_version": "arXiv:2512.06688v1 (17 pages; 2025-12-07)",
+  "source_urls": [
+    "https://arxiv.org/pdf/2512.06688v1"
+  ],
+  "expected_pages": 17,
+  "repository": "AsukirinaAI/Paper-figures",
+  "output_dir": "Papers/PersonaMem-v2",
+  "render_scale": 8.48528137423857,
+  "figures": [
+    {
+      "id": 1,
+      "page": 2,
+      "rect": [
+        107.0,
+        80.861,
+        504.987,
+        292.399
+      ]
+    },
+    {
+      "id": 2,
+      "page": 4,
+      "rect": [
+        107.0,
+        80.857,
+        505.003,
+        384.829
+      ]
+    },
+    {
+      "id": 3,
+      "page": 6,
+      "rect": [
+        107.0,
+        80.862,
+        504.988,
+        175.428
+      ]
+    },
+    {
+      "id": 4,
+      "page": 7,
+      "rect": [
+        107.0,
+        80.86,
+        505.0,
+        257.359
+      ]
+    },
+    {
+      "id": 5,
+      "page": 8,
+      "rect": [
+        107.0,
+        80.863,
+        504.99,
+        309.398
+      ]
+    },
+    {
+      "id": 6,
+      "page": 9,
+      "rect": [
+        107.0,
+        80.86,
+        504.996,
+        292.712
+      ]
+    },
+    {
+      "id": 7,
+      "page": 10,
+      "rect": [
+        107,
+        81,
+        505,
+        166
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": 1,
+      "page": 12,
+      "rect": [
+        107,
+        81,
+        505,
+        342
+      ]
+    }
+  ]
+}
