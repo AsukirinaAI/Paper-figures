@@ -25,7 +25,7 @@ import fitz
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,50}$")
-CAPTION_RE = re.compile(r"^\s*(Figure|Table)\s+((?:[A-Za-z]\.?)?\d+[A-Za-z]?)\s*[.:|]", re.I)
+CAPTION_RE = re.compile(r"^\s*(Figure|Fig\.|Table)\s+((?:[A-Za-z]\.?)?\d+[A-Za-z]?)\s*[.:|]", re.I)
 
 
 def paper_caption_locations(pdf: fitz.Document) -> dict[str, dict[str, int]]:
@@ -37,7 +37,7 @@ def paper_caption_locations(pdf: fitz.Document) -> dict[str, dict[str, int]]:
                 line_text = "".join(span["text"] for span in line["spans"]).strip()
                 match = CAPTION_RE.match(line_text)
                 if match:
-                    category = "figures" if match.group(1).lower() == "figure" else "tables"
+                    category = "figures" if match.group(1).lower() in ("figure", "fig.") else "tables"
                     number = match.group(2).upper().replace(".", "")
                     previous = found[category].get(number)
                     if previous is not None and previous != page_no:
@@ -78,6 +78,13 @@ def validate_manifest(config: dict, pdf: fitz.Document) -> dict:
             rect = fitz.Rect(*obj["rect"])
             if rect.is_empty or rect.is_infinite or not pdf[page_no - 1].rect.contains(rect):
                 raise ValueError(f"Invalid rectangle for {kind} {key}: {rect}")
+            for part in obj.get("continuation_parts", []):
+                pn = int(part["page"])
+                if pn <= page_no or pn > len(pdf):
+                    raise ValueError(f"Invalid continuation page for {kind} {key}: {pn}")
+                pr = fitz.Rect(*part["rect"])
+                if pr.is_empty or pr.is_infinite or not pdf[pn - 1].rect.contains(pr):
+                    raise ValueError(f"Invalid continuation rectangle for {kind} {key}: {pr}")
             cap_page = int(obj.get("caption_page", page_no))
             if captions[kind].get(key) != cap_page:
                 raise ValueError(
@@ -151,6 +158,19 @@ def extract_one(config: dict, pdf_path: Path) -> tuple[Path, int, int]:
             file_name = stem_for(kind, number) + ".png"
             target = folder / file_name
             pix = pdf[page_no - 1].get_pixmap(matrix=fitz.Matrix(scale, scale), clip=rect, alpha=False)
+            if item.get("continuation_parts"):
+                pieces = [pix] + [pdf[int(part["page"]) - 1].get_pixmap(
+                    matrix=fitz.Matrix(scale, scale), clip=fitz.Rect(*part["rect"]), alpha=False
+                ) for part in item["continuation_parts"]]
+                gap = round(8 * scale)
+                pix = fitz.Pixmap(fitz.csRGB, fitz.IRect(0, 0, max(p.width for p in pieces),
+                    sum(p.height for p in pieces) + gap * (len(pieces)-1)), False)
+                pix.clear_with(255)
+                y = 0
+                for piece in pieces:
+                    piece.set_origin(0, y)
+                    pix.copy(piece, piece.irect)
+                    y += piece.height + gap
             pix.set_dpi(dpi, dpi)
             if pix.width < 70 or pix.height < 50:
                 raise ValueError(f"Very small crop for {singular} {number}")
@@ -159,7 +179,8 @@ def extract_one(config: dict, pdf_path: Path) -> tuple[Path, int, int]:
             rel = f"{kind}/{file_name}"
             raw_url = f"https://raw.githubusercontent.com/{config.get('repository','AsukirinaAI/Paper-figures')}/main/{config['output_dir']}/{rel}"
             img_md = f"![{singular} {number}]({raw_url})"
-            lines.append(f"| {singular} {number} | {page_no} | ![{singular} {number}]({rel}) | `{img_md}` |")
+            pages_label = ", ".join(str(pn) for pn in [page_no] + [int(p["page"]) for p in item.get("continuation_parts", [])])
+            lines.append(f"| {singular} {number} | {pages_label} | ![{singular} {number}]({rel}) | `{img_md}` |")
             print(f"{config['slug']}: {singular} {number} <- PDF p.{page_no} {rect}; {pix.width}x{pix.height} px")
         lines.append("")
     lines += ["## Reuse & attribution", "",
@@ -205,3 +226,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

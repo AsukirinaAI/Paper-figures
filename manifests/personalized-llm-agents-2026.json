@@ -1,0 +1,108 @@
+{
+  "slug": "personalized-llm-agents-2026",
+  "title": "Toward Personalized LLM-Powered Agents: Foundations, Evaluation, and Future Directions",
+  "citation": "Yue Xu et al. (2026), arXiv:2602.22680v2",
+  "source_version": "arXiv:2602.22680v2 (2026-03-16; 35 pages)",
+  "source_urls": [
+    "https://arxiv.org/pdf/2602.22680v2"
+  ],
+  "expected_pages": 35,
+  "repository": "AsukirinaAI/Paper-figures",
+  "output_dir": "Papers/Personalized-LLM-Agents",
+  "render_scale": 8.48528137423857,
+  "figures": [
+    {
+      "id": 1,
+      "page": 3,
+      "rect": [
+        105,
+        100,
+        505,
+        284
+      ]
+    },
+    {
+      "id": 2,
+      "page": 5,
+      "rect": [
+        109,
+        101,
+        504,
+        188
+      ]
+    },
+    {
+      "id": 3,
+      "page": 5,
+      "rect": [
+        105,
+        371,
+        506,
+        553
+      ]
+    },
+    {
+      "id": 4,
+      "page": 7,
+      "rect": [
+        130,
+        95,
+        482,
+        470
+      ]
+    },
+    {
+      "id": 5,
+      "page": 16,
+      "rect": [
+        106,
+        442,
+        506,
+        580
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": 1,
+      "page": 6,
+      "rect": [
+        85,
+        421,
+        525,
+        534
+      ]
+    },
+    {
+      "id": 2,
+      "page": 17,
+      "rect": [
+        73,
+        192,
+        542,
+        597
+      ]
+    },
+    {
+      "id": 3,
+      "page": 20,
+      "rect": [
+        82,
+        413,
+        530,
+        670
+      ],
+      "continuation_parts": [
+        {
+          "page": 21,
+          "rect": [
+            82,
+            107,
+            530,
+            664
+          ]
+        }
+      ]
+    }
+  ]
+}
