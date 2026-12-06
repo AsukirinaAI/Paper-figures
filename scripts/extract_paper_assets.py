@@ -26,19 +26,21 @@ import fitz
 BASE_DIR = Path(__file__).resolve().parent.parent
 ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,50}$")
 CAPTION_RE = re.compile(r"^\s*(Figure|Fig\.|Table)\s+((?:[A-Za-z]\.?)?\d+[A-Za-z]?)\s*[.:|]", re.I)
+EXTENDED_CAPTION_RE = re.compile(r"^\s*Extended Data (Figure|Fig\.|Table)\s+(\d+)\s*\|", re.I)
 
 
-def paper_caption_locations(pdf: fitz.Document) -> dict[str, dict[str, int]]:
+def paper_caption_locations(pdf: fitz.Document, separator: str | None = None) -> dict[str, dict[str, int]]:
     """Find captions beginning a line, including those in appendix; never count prose mentions."""
     found = {"figures": {}, "tables": {}}
     for page_no, page in enumerate(pdf, start=1):
         for block in page.get_text("dict")["blocks"]:
             for line in block.get("lines", []):
                 line_text = "".join(span["text"] for span in line["spans"]).strip()
-                match = CAPTION_RE.match(line_text)
-                if match:
+                extended = EXTENDED_CAPTION_RE.match(line_text)
+                match = extended or CAPTION_RE.match(line_text)
+                if match and (separator is None or match.group(0).rstrip().endswith(separator)):
                     category = "figures" if match.group(1).lower() in ("figure", "fig.") else "tables"
-                    number = match.group(2).upper().replace(".", "")
+                    number = ("ED" if extended else "") + match.group(2).upper().replace(".", "")
                     previous = found[category].get(number)
                     if previous is not None and previous != page_no:
                         raise ValueError(f"Ambiguous caption {category} {number} on pages {previous}, {page_no}")
@@ -61,7 +63,7 @@ def validate_manifest(config: dict, pdf: fitz.Document) -> dict:
     expected_pages = int(config["expected_pages"])
     if len(pdf) != expected_pages:
         raise ValueError(f"Source PDF mismatch: expected {expected_pages} pages, got {len(pdf)}")
-    captions = paper_caption_locations(pdf)
+    captions = paper_caption_locations(pdf, config.get("caption_separator"))
     for kind in ("figures", "tables"):
         entries = config[kind]
         if not isinstance(entries, list):

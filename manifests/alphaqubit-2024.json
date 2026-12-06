@@ -1,0 +1,178 @@
+{
+  "slug": "alphaqubit-2024",
+  "title": "Learning high-accuracy error decoding for quantum processors",
+  "citation": "Bausch et al. Nature 635, 834–840 (2024), doi:10.1038/s41586-024-08148-8",
+  "source_version": "Nature version of record, published 20 November 2024; 28-page PDF with Extended Data",
+  "source_urls": [
+    "https://www.nature.com/articles/s41586-024-08148-8.pdf"
+  ],
+  "expected_pages": 28,
+  "repository": "AsukirinaAI/Paper-figures",
+  "output_dir": "Papers/AlphaQubit",
+  "render_scale": 8.48528137423857,
+  "figures": [
+    {
+      "id": 1,
+      "page": 2,
+      "rect": [
+        38,
+        50,
+        296,
+        225
+      ]
+    },
+    {
+      "id": 2,
+      "page": 3,
+      "rect": [
+        38,
+        48,
+        563,
+        337
+      ]
+    },
+    {
+      "id": 3,
+      "page": 4,
+      "rect": [
+        38,
+        48,
+        563,
+        555
+      ]
+    },
+    {
+      "id": 4,
+      "page": 5,
+      "rect": [
+        38,
+        48,
+        563,
+        291
+      ]
+    },
+    {
+      "id": 5,
+      "page": 5,
+      "rect": [
+        38,
+        530,
+        563,
+        701
+      ]
+    },
+    {
+      "id": 6,
+      "page": 6,
+      "rect": [
+        38,
+        48,
+        296,
+        159
+      ]
+    },
+    {
+      "id": "ED1",
+      "page": 19,
+      "rect": [
+        38,
+        48,
+        563,
+        464
+      ]
+    },
+    {
+      "id": "ED2",
+      "page": 20,
+      "rect": [
+        38,
+        48,
+        563,
+        466
+      ]
+    },
+    {
+      "id": "ED3",
+      "page": 21,
+      "rect": [
+        38,
+        48,
+        563,
+        490
+      ]
+    },
+    {
+      "id": "ED4",
+      "page": 22,
+      "rect": [
+        38,
+        48,
+        563,
+        540
+      ]
+    },
+    {
+      "id": "ED5",
+      "page": 23,
+      "rect": [
+        38,
+        48,
+        563,
+        422
+      ]
+    },
+    {
+      "id": "ED6",
+      "page": 24,
+      "rect": [
+        38,
+        48,
+        563,
+        569
+      ]
+    },
+    {
+      "id": "ED7",
+      "page": 25,
+      "rect": [
+        38,
+        48,
+        563,
+        471
+      ]
+    },
+    {
+      "id": "ED8",
+      "page": 26,
+      "rect": [
+        38,
+        48,
+        563,
+        475
+      ]
+    },
+    {
+      "id": "ED9",
+      "page": 27,
+      "rect": [
+        38,
+        48,
+        563,
+        543
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "ED1",
+      "page": 28,
+      "rect": [
+        38,
+        67,
+        487,
+        281
+      ]
+    }
+  ],
+  "caption_separator": "|"
+}
